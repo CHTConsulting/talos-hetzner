@@ -200,7 +200,7 @@ Create `kubernetes.tf` file with the module configuration. This fork is not
 on the Terraform Registry — reference it from GitHub, pinned to a release tag:
 ```hcl
 module "kubernetes" {
-  source = "git::https://github.com/CHTConsulting/talos-hetzner.git?ref=v1.0.0"
+  source = "git::https://github.com/CHTConsulting/talos-hetzner.git?ref=v1.0.1"
 
   cluster_name = "k8s"
   hcloud_token = "<hcloud-token>"
@@ -1248,6 +1248,7 @@ This fork has its own version line, independent of upstream's numbering.
 
 | talos-hetzner | Based on upstream | Talos Linux (default) | Kubernetes (default) |
 | :-----------: | :---------------: | :-------------------: | :------------------: |
+|   **1.0.1**   |      5.10.0       |  1.14.9 (1.13 works)  |        1.36.8        |
 |   **1.0.0**   |      5.10.0       |  1.14.1 (1.13 works)  |        1.36.3        |
 
 ### ⬆️ Upgrade Policy

@@ -13,7 +13,7 @@
 terraform {
   required_providers {
     talos  = { source = "siderolabs/talos", version = "0.12.0" }
-    hcloud = { source = "hetznercloud/hcloud", version = "1.69.0" }
+    hcloud = { source = "hetznercloud/hcloud", version = "1.72.0" }
   }
 }
 
