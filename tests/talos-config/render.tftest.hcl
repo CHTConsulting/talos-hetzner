@@ -12,7 +12,7 @@ mock_provider "hcloud" {
 variables {
   cluster_name       = "prd-test"
   hcloud_token       = "test"
-  kubernetes_version = "v1.36.3"
+  kubernetes_version = "v1.36.8"
   control_plane_nodepools = [
     { name = "control", location = "fsn1", type = "cx23", count = 1 }
   ]

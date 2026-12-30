@@ -598,7 +598,7 @@ variable "cluster_autoscaler_helm_chart" {
 
 variable "cluster_autoscaler_helm_version" {
   type        = string
-  default     = "9.57.0"
+  default     = "9.59.0"
   description = "Version of the Cluster Autoscaler Helm chart to deploy."
 }
 
@@ -616,7 +616,7 @@ variable "cluster_autoscaler_enabled" {
 
 variable "cluster_autoscaler_image_tag" {
   type        = string
-  default     = "v1.36.0"
+  default     = "v1.36.2"
   description = "Version of the Cluster Autoscaler Image."
 }
 
@@ -875,7 +875,7 @@ variable "talos_cloud_arm64_image_selector" {
 # Talos
 variable "talos_version" {
   type        = string
-  default     = "v1.14.1" # https://github.com/siderolabs/talos
+  default     = "v1.14.9" # https://github.com/siderolabs/talos
   description = "Specifies the version of Talos to be used in generated machine configurations."
 }
 
@@ -1220,7 +1220,7 @@ variable "talos_extra_remote_manifests" {
 # Talos Backup
 variable "talos_backup_version" {
   type        = string
-  default     = "v0.1.0-beta.3-3-g38dad7c"
+  default     = "v0.1.0"
   description = "Specifies the version of Talos Backup to be used in generated machine configurations."
 }
 
@@ -1302,7 +1302,7 @@ variable "talos_backup_schedule" {
 # Kubernetes
 variable "kubernetes_version" {
   type        = string
-  default     = "v1.36.3" # https://github.com/kubernetes/kubernetes
+  default     = "v1.36.8" # https://github.com/kubernetes/kubernetes
   description = "Specifies the Kubernetes version to deploy."
 }
 
@@ -1466,7 +1466,7 @@ variable "talos_ccm_helm_chart" {
 
 variable "talos_ccm_helm_version" {
   type        = string
-  default     = "0.5.5"
+  default     = "0.5.9"
   description = "Version of the Talos CCM Helm chart to deploy."
 }
 
@@ -1704,7 +1704,7 @@ variable "hcloud_ccm_helm_chart" {
 
 variable "hcloud_ccm_helm_version" {
   type        = string
-  default     = "1.37.0"
+  default     = "1.39.3"
   description = "Version of the Hcloud CCM Helm chart to deploy."
 }
 
@@ -1850,7 +1850,7 @@ variable "hcloud_csi_helm_chart" {
 
 variable "hcloud_csi_helm_version" {
   type        = string
-  default     = "2.23.0"
+  default     = "2.25.0"
   description = "Version of the Hcloud CSI Helm chart to deploy."
 }
 
@@ -1921,7 +1921,7 @@ variable "cilium_helm_chart" {
 
 variable "cilium_helm_version" {
   type        = string
-  default     = "1.20.2"
+  default     = "1.20.6"
   description = "Version of the Cilium Helm chart to deploy."
 }
 
@@ -2176,7 +2176,7 @@ variable "kubelet_csr_approver_helm_chart" {
 
 variable "kubelet_csr_approver_helm_version" {
   type        = string
-  default     = "1.2.4"
+  default     = "1.2.16"
   description = "Version of the kubelet-csr-approver Helm chart to deploy."
 }
 
@@ -2208,7 +2208,7 @@ variable "gateway_api_crds_enabled" {
 
 variable "gateway_api_crds_version" {
   type        = string
-  default     = "v1.6.1" # https://github.com/kubernetes-sigs/gateway-api
+  default     = "v1.6.3" # https://github.com/kubernetes-sigs/gateway-api
   description = "Specifies the version of the Gateway API Custom Resource Definitions (CRDs) to deploy."
 }
 
@@ -2233,6 +2233,6 @@ variable "prometheus_operator_crds_enabled" {
 
 variable "prometheus_operator_crds_version" {
   type        = string
-  default     = "v0.94.0" # https://github.com/prometheus-operator/prometheus-operator
+  default     = "v0.96.0" # https://github.com/prometheus-operator/prometheus-operator
   description = "Specifies the version of the Prometheus Operator Custom Resource Definitions (CRDs) to deploy."
 }

@@ -16,8 +16,8 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 BASE_REF="${1:-HEAD}"
-TALOS_VERSIONS="${TALOS_VERSIONS:-v1.13.10 v1.14.1}"
-REGRESSION_VERSION="${REGRESSION_VERSION:-v1.13.10}"
+TALOS_VERSIONS="${TALOS_VERSIONS:-v1.13.14 v1.14.9}"
+REGRESSION_VERSION="${REGRESSION_VERSION:-v1.13.14}"
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
