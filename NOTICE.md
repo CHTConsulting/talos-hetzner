@@ -35,7 +35,8 @@ Added or changed relative to upstream:
   patches target the new per-component documents (`KubeletConfig`,
   `KubeNodeConfig`, `KubeNetworkConfig`, `KubeAPIServerConfig`,
   `UnattendedInstallConfig`, ...) instead of the deprecated `v1alpha1` fields;
-  1.13 keeps the `v1alpha1` patches unchanged.
+  1.13 keeps the `v1alpha1` patches unchanged. Talos 1.15 uses the same
+  documents and is covered by the offline render tests.
 - Defaults: Talos v1.14.9 (talos provider 0.12.0), Kubernetes v1.36.8 with a
   matching Cluster Autoscaler, Cilium Gateway API enabled.
 

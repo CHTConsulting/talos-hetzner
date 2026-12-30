@@ -10,6 +10,13 @@ locals {
   # emits those documents itself under a 1.14 contract, and rejects a config
   # that sets a field in both places. From 1.14 on the module therefore patches
   # the documents; older versions keep the v1alpha1 patches unchanged.
+  #
+  # Talos 1.15 takes the same documents. It also has one for etcd
+  # (EtcdMemberConfig) and rejects a config that sets etcd there and in
+  # .cluster.etcd. The talos provider 0.12 still writes etcd to .cluster.etcd,
+  # which 1.15 accepts, so the etcd patch stays there. From provider 0.13 on,
+  # configs for 1.15 carry EtcdMemberConfig: move the patch in
+  # talos_config_control_plane.tf together with that provider bump.
   talos_config_documents = tonumber(local.talos_version_major) > 1 || tonumber(local.talos_version_minor) >= 14
 
   # Talos Nodes

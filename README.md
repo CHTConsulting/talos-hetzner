@@ -73,18 +73,25 @@ Terraform module that deploys a Talos Linux Kubernetes cluster on Hetzner Cloud.
 >   tailnet.
 > - **`kube_api_env`** — environment variables for kube-apiserver (mainly
 >   `GOMEMLIMIT` on small control planes).
-> - **Talos 1.13 and 1.14 from one module.** Talos 1.14 moved the Kubernetes
->   settings out of the `v1alpha1` document into dedicated documents
+> - **Talos 1.13, 1.14 and 1.15 from one module.** Talos 1.14 moved the
+>   Kubernetes settings out of the `v1alpha1` document into dedicated documents
 >   (`KubeletConfig`, `KubeNodeConfig`, `KubeNetworkConfig`, ...) and rejects a
 >   config that sets both. The module picks the format from `talos_version`:
 >   below 1.14 it renders the same `v1alpha1` patches as before, from 1.14 on
->   it patches the new documents. Not available on 1.14:
+>   it patches the new documents. Not available from 1.14 on:
 >   `talos_kubelet_extra_mounts` and `talos_discovery_kubernetes_enabled`
 >   (no replacement document; the plan fails with an explanation).
 >   `tests/talos-config/run.sh` renders the control-plane, worker and
->   autoscaler configs for both versions offline (real talos provider, mocked
->   hcloud), runs `talosctl validate` on each, and fails if the 1.13 output
->   drifts from a base git ref.
+>   autoscaler configs for all three versions offline (real talos provider,
+>   mocked hcloud), runs `talosctl validate` on each, and fails if the 1.13
+>   output drifts from a base git ref.
+> - **Talos 1.15 is opt-in:** set `talos_version = "v1.15.0"` and use a
+>   `talosctl` of at least that version. The rendered configs differ from 1.14
+>   only in the image. This is checked offline, not yet on running servers, so
+>   the default stays on 1.14. On 1.15 keep two things off until a Talos CCM
+>   release newer than 1.14.1 supports them: the `node-ipam-controller` in
+>   `talos_ccm_helm_values` (it reads a resource that now needs `os:admin`)
+>   and a post-quantum Talos CA (`talosctl rotate-ca --with-pqc`).
 >
 > Attribution and the full list of changes: [NOTICE.md](NOTICE.md). The
 > documentation below is adapted from upstream and covers only what this fork
@@ -1266,6 +1273,7 @@ Changing software versions manually is not recommended. Component versions are s
 <!-- Roadmap -->
 ### 🧭 Roadmap
 * [ ] **v1.1** — the self-updating NixOS subnet router (on `main`; a fresh install on `nixos-26.05` does not join the tailnet yet)
+* [ ] **Talos provider 0.13** — once it is stable: etcd settings move to the `EtcdMemberConfig` document for Talos 1.15
 * [ ] **v2** — move from `local-exec` to the talos provider's `talos_machine` / `talos_cluster` resources
 
 <!-- Community -->

@@ -10,13 +10,14 @@
 # identical, secrets aside — the v1alpha1 path must not drift while the
 # 1.14 document path changes.
 #
-# Needs terraform >= 1.7, talosctl and git. No cloud credentials, no cost.
+# Needs terraform >= 1.7, git and a talosctl at least as new as the newest
+# version in TALOS_VERSIONS. No cloud credentials, no cost.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 BASE_REF="${1:-HEAD}"
-TALOS_VERSIONS="${TALOS_VERSIONS:-v1.13.14 v1.14.9}"
+TALOS_VERSIONS="${TALOS_VERSIONS:-v1.13.14 v1.14.9 v1.15.0}"
 REGRESSION_VERSION="${REGRESSION_VERSION:-v1.13.14}"
 
 WORK="$(mktemp -d)"
